@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.rbacpractice.mapper.SysMenuMapper">
+
+    <select id="selectMenusByRoleId" resultType="com.example.rbacpractice.entity.SysMenu">
+        SELECT m.id, m.parent_id, m.menu_name, m.menu_type, m.permission, m.path,
+               m.component, m.icon, m.sort, m.visible, m.status
+        FROM sys_menu m
+                 INNER JOIN sys_role_menu rm ON rm.menu_id = m.id
+        WHERE rm.role_id = #{roleId}
+          AND m.deleted = 0
+          AND m.status = 1
+        ORDER BY m.parent_id, m.sort
+    </select>
+
+</mapper>

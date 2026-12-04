@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBAC Practice - 权限管理系统</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="login-view" class="auth-wrap">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <div class="brand-mark">R</div>
+            <div>
+                <h1>RBAC Practice</h1>
+                <p>Spring Boot + JWT + MyBatis-Plus</p>
+            </div>
+        </div>
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-auth-tab="login">登录</button>
+            <button type="button" class="auth-tab" data-auth-tab="register">注册</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+            <label class="field">
+                <span>用户名</span>
+                <input id="login-username" name="username" autocomplete="username" value="admin" required>
+            </label>
+            <label class="field">
+                <span>密码</span>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" value="123456" required>
+            </label>
+            <button type="submit" class="btn primary block">登录系统</button>
+            <p class="form-tip">默认账号：admin / 123456 或 demo / 123456</p>
+        </form>
+
+        <form id="register-form" class="auth-form hidden">
+            <div class="field-grid">
+                <label class="field">
+                    <span>用户名</span>
+                    <input id="reg-username" name="username" required>
+                </label>
+                <label class="field">
+                    <span>密码</span>
+                    <input id="reg-password" name="password" type="password" minlength="6" required>
+                </label>
+                <label class="field">
+                    <span>昵称</span>
+                    <input id="reg-nickname" name="nickname">
+                </label>
+                <label class="field">
+                    <span>邮箱</span>
+                    <input id="reg-email" name="email" type="email">
+                </label>
+                <label class="field span-2">
+                    <span>手机号</span>
+                    <input id="reg-phone" name="phone">
+                </label>
+            </div>
+            <button type="submit" class="btn primary block">注册并登录</button>
+        </form>
+    </div>
+</div>
+
+<div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-mark small">R</div>
+            <div>
+                <strong>RBAC Practice</strong>
+                <span>权限演示台</span>
+            </div>
+        </div>
+        <nav id="nav" class="nav"></nav>
+        <div class="sidebar-footer">
+            <div id="sidebar-user" class="sidebar-user"></div>
+            <button id="logout-btn" type="button" class="btn ghost light block">退出登录</button>
+        </div>
+    </aside>
+
+    <section class="main">
+        <header class="topbar">
+            <div>
+                <h2 id="page-title">个人中心</h2>
+                <p id="page-subtitle" class="muted">查看账号、角色、权限与菜单</p>
+            </div>
+            <div class="user-chip">
+                <div id="avatar" class="avatar">?</div>
+                <div>
+                    <strong id="current-nickname">-</strong>
+                    <span id="current-roles">-</span>
+                </div>
+            </div>
+        </header>
+        <main id="content" class="content"></main>
+    </section>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="modal-root" class="modal-root hidden"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
